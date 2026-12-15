@@ -18,14 +18,16 @@ Before running OpenTofu, ensure the following are installed and configured on yo
 Update `terraform.tfvars` in this directory to configure your VM specifications:
 
 ```hcl
-vm_name = "dinosaur-node"                               # hostname for the vm
 vm_image = "24.04"                                      # version of Ubuntu OS to use
-vm_cpus = 1                                             # number of vCPUs to allocate
-vm_disk = "5GiB"                                        # disk space to allocate
-vm_memory = "1GiB"                                      # memory to allocate
-
 ssh_public_key_path = "~/.ssh/id_ed25519.pub"           # path to SSH public key
+
+vms = {                                                 # one entry per VM, keyed by its name
+  "cp-01" = { cpus = 1, disk = "5GiB", memory = "1GiB" }
+  "wn-01" = { cpus = 1, disk = "5GiB", memory = "1GiB" }
+}
 ```
+
+To add a VM, add an entry to `vms` and run `tofu apply`. Removing an entry destroys that VM.
 
 ### 2. Set Your Tailscale API Key
 
@@ -72,7 +74,7 @@ tofu apply
   ```bash
   ssh ubuntu@<vm-name>
   ```
-* **Tear down the VM and revoke the auth key** (the VM logs out of Tailscale first, which removes its device from the tailnet):
+* **Tear down all VMs and revoke the auth keys** (each VM logs out of Tailscale first, which removes its device from the tailnet):
   ```bash
   tofu destroy
   ```
