@@ -1,7 +1,4 @@
-output "vm_name" {
-  value = module.vm_multipass.vm_name
-}
-
-output "tailscale_ip" {
-  value = module.vm_tailscale.tailscale_ip
+output "tailscale_ips" {
+  description = "Tailscale addresses, keyed by VM name"
+  value       = { for name, m in module.vm_tailscale : name => m.tailscale_ip }
 }

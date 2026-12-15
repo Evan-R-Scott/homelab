@@ -1,27 +1,16 @@
 # Multipass
 
-variable "vm_name" {
-  description = "Name for the instance"
-  type        = string
+variable "vms" {
+  description = "VMs to create, keyed by name"
+  type = map(object({
+    cpus   = number
+    disk   = string
+    memory = string
+  }))
 }
 
 variable "vm_image" {
   description = "OS image to launch"
-  type        = string
-}
-
-variable "vm_cpus" {
-  description = "Number of CPUs to allocate"
-  type        = number
-}
-
-variable "vm_disk" {
-  description = "Disk space to allocate"
-  type        = string
-}
-
-variable "vm_memory" {
-  description = "Amount of memory to allocate"
   type        = string
 }
 
