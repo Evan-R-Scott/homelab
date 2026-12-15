@@ -27,7 +27,7 @@ vms = {                                                 # one entry per VM, keye
 }
 ```
 
-To add a VM, add an entry to `vms` and run `tofu apply`. Removing an entry destroys that VM.
+To add a VM, add an entry to `vms`, add the same name under `vms.hosts` in `hosts.yml`, and run `tofu apply`. Removing an entry destroys that VM, so remove it from `hosts.yml` too.
 
 ### 2. Set Your Tailscale API Key
 
