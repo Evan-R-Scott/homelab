@@ -1,0 +1,22 @@
+# OpenTofu / Terraform plugin cache and temporary files
+**/.terraform/*
+*.tfplan
+
+# State files (contain sensitive data like Tailscale auth keys and node IDs)
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+
+# Rendered cloud-init files (may contain temporary secrets or machine-specific paths)
+**/.generated/
+
+# Environment & secret variable files
+.env
+*.auto.tfvars
+
+# Override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
