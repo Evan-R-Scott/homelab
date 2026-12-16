@@ -6,10 +6,10 @@ Provisions Ubuntu virtual machines with **Multipass** and automatically connects
 
 Before running OpenTofu, ensure the following are installed and configured on your host machine:
 
-1. **Multipass** (`multipass version`)
-2. **OpenTofu** (`tofu -version`)
-3. **SSH Key Pair** (`~/.ssh/id_ed25519.pub` or the path configured in `terraform.tfvars`)
-4. **Tailscale API Access Token** (generated from your Tailscale Admin Console under **Settings → Keys**)
+- [Multipass](https://canonical.com/multipass/install): verify with `multipass version`
+- [OpenTofu](https://opentofu.org/docs/intro/install/): verify with `tofu -version`
+- An SSH key pair at `~/.ssh/id_ed25519.pub` (or the path set in `terraform.tfvars`)
+- A Tailscale API access token, generated in the Tailscale Admin Console under **Settings → Keys**
 
 ## Usage
 
@@ -70,11 +70,11 @@ tofu apply
 
 ## Connecting & Managing VMs
 
-* **SSH directly via Tailscale**
+- **SSH directly via Tailscale**
   ```bash
   ssh ubuntu@<vm-name>
   ```
-* **Tear down all VMs and revoke the auth keys** (each VM logs out of Tailscale first, which removes its device from the tailnet):
+- **Tear down all VMs and revoke the auth keys** (each VM logs out of Tailscale first, which removes its device from the tailnet):
   ```bash
   tofu destroy
   ```
