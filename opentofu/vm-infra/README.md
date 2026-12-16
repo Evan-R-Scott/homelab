@@ -18,12 +18,12 @@ Before running OpenTofu, ensure the following are installed and configured on yo
 Update `terraform.tfvars` in this directory to configure your VM specifications:
 
 ```hcl
-vm_image = "24.04"                                      # version of Ubuntu OS to use
+vm_image = "26.04"                                      # version of Ubuntu OS to use
 ssh_public_key_path = "~/.ssh/id_ed25519.pub"           # path to SSH public key
 
 vms = {                                                 # one entry per VM, keyed by its name
-  "cp-01" = { cpus = 1, disk = "5GiB", memory = "1GiB" }
-  "wn-01" = { cpus = 1, disk = "5GiB", memory = "1GiB" }
+  "cp-01" = { cpus = 1, disk = "5G", memory = "1G" }
+  "wn-01" = { cpus = 1, disk = "5G", memory = "1G" }
 }
 ```
 
