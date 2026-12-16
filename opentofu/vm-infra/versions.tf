@@ -3,8 +3,8 @@ terraform {
 
   required_providers {
     multipass = {
-      source  = "larstobi/multipass"
-      version = "~> 1.4"
+      source  = "todoroff/multipass"
+      version = "~> 2.4"
     }
 
     tailscale = {

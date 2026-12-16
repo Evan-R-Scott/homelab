@@ -6,10 +6,10 @@ resource "local_file" "cloud_init" {
 }
 
 resource "multipass_instance" "this" {
-  name           = var.vm_name
-  image          = var.vm_image
-  cloudinit_file = local_file.cloud_init.filename
-  cpus           = var.vm_cpus
-  disk           = var.vm_disk
-  memory         = var.vm_memory
+  name            = var.vm_name
+  image           = var.vm_image
+  cloud_init_file = local_file.cloud_init.filename
+  cpus            = var.vm_cpus
+  disk            = var.vm_disk
+  memory          = var.vm_memory
 }

@@ -3,5 +3,5 @@ output "vm_name" {
 }
 
 output "vm_local_ip" {
-  value = multipass_instance.this.ipv4
+  value = multipass_instance.this.ipv4[0]
 }
