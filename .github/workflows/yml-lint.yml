@@ -1,0 +1,14 @@
+name: yml-lint
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-yml:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Placeholder
+        run: echo "yml lint not implemented yet"
