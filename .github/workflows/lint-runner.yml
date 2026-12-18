@@ -1,0 +1,63 @@
+name: lint-runner
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linters:
+    runs-on: ubuntu-latest
+
+    outputs:
+      yml: ${{ steps.changes.outputs.yml }}
+      opentofu: ${{ steps.changes.outputs.opentofu }}
+      ansible: ${{ steps.changes.outputs.ansible }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Filter lint by path
+        uses: dorny/paths-filter@v4
+        id: changes
+        with:
+          filters: |
+            yml:
+              - '**/*.{yml,yaml}'
+            opentofu:
+              - 'opentofu/**'
+              - '.github/workflows/opentofu-lint.yml'
+            ansible:
+              - 'ansible/**'
+              - '.github/workflows/ansible-lint.yml'
+
+  run-yml-lint:
+    needs: linters
+    if: ${{ needs.linters.outputs.yml == 'true' }}
+    uses: ./.github/workflows/yml-lint.yml
+
+  run-opentofu-lint:
+    needs: linters
+    if: ${{ needs.linters.outputs.opentofu == 'true' }}
+    uses: ./.github/workflows/opentofu-lint.yml
+    with:
+      working-directory: "./opentofu/vm-infra"
+
+  run-ansible-lint:
+    needs: linters
+    if: ${{ needs.linters.outputs.ansible == 'true' }}
+    uses: ./.github/workflows/ansible-lint.yml
+    with:
+      working-directory: "./ansible"
