@@ -1,0 +1,36 @@
+name: opentofu-lint
+
+on:
+  workflow_call:
+    inputs:
+      working-directory:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  lint-opentofu:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install opentofu
+        uses: opentofu/setup-opentofu@v2
+        with:
+          tofu_version: ~1.13
+          tofu_wrapper: false
+
+      - name: Syntax check opentofu
+        run: tofu fmt -check -diff -recursive .
+
+      - name: Initiate opentofu
+        run: tofu init -backend=false -lockfile=readonly
+
+      - name: Validate opentofu
+        run: tofu validate -lint=all
